@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   programs.git = {
@@ -71,7 +71,10 @@
 
       init.defaultBranch = "main";
 
-      gpg.format = "ssh";
+      gpg = {
+        format = "ssh";
+        ssh.allowedSignersFile = "${config.xdg.configHome}/git/allowed_signers";
+      };
 
       diff = {
         external = "${pkgs.omnidiff}/bin/omnidiff";
@@ -84,4 +87,8 @@
       };
     };
   };
+
+  xdg.configFile."git/allowed_signers".text = ''
+    christian@treppo.org namespaces="git" ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBAv7hteZj7i+gGftjZcPNX5nODIUEQFUuJDneyEp4KV92X+P74TDZOBPoBr6SQ8mPW+g5HkEyURg921tm1AXr5sSiLq1k7Ljh0OiqsDJhNziC0UKRxBff5QXMR+rVsZWxw==
+  '';
 }

@@ -22,7 +22,7 @@ Language runtimes are intentionally not installed globally—add a per-project `
    flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
    ```
    Install Ghostty and Zed natively on Fedora (COPR/official installer) since they are not managed via Nix or Flatpak.
-2. Ensure `~/.ssh/id_ecdsa.pub` exists (used for Git SSH commit/tag signing on Linux).
+2. Ensure `~/.ssh/id_ecdsa.pub` exists (used for Git SSH commit/tag signing on Linux). Append its public key to `xdg.configFile."git/allowed_signers"` in `modules/git.nix` so both machines verify commits signed from either workstation.
 3. Clone this repo and activate Home Manager:
    ```bash
    git clone git@github.com:treppo/dotfiles.git ~/.config/home-manager
