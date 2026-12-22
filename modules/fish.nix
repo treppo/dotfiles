@@ -20,7 +20,8 @@
     enable = true;
 
     shellInit = lib.mkBefore ''
-      fish_add_path --path --prepend --move /nix/var/nix/profiles/default/bin "$HOME/.nix-profile/bin"
+      fish_add_path --path --prepend --move /nix/var/nix/profiles/default/bin
+      fish_add_path --path --prepend --move "$HOME/.nix-profile/bin"
     '';
 
     plugins = [
