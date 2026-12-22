@@ -1,13 +1,3 @@
-# Blacklist all in this folder
-/*
-# Except for these
-!.setup
-!.gitignore
-!.gitconfig
-.config/*
-!.config/
-!.config/fish/
-!.config/ghostty/
-!.config/mise/
-!.config/helix/
-!.config/zed/
+result
+result-*
+.DS_Store
