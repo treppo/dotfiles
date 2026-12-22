@@ -37,5 +37,9 @@ Language runtimes are intentionally not installed globally—add a per-project `
 ## macOS Notes
 
 - `modules/homebrew.nix` generates `~/.config/homebrew/Brewfile` and runs `brew bundle --no-upgrade` during `hms` only when the `Brewfile` hash changes.
+- **Add an app or font:** add `cask "..."` to `modules/homebrew.nix` and run `hms` (`brew bundle --no-upgrade` installs it automatically when the `Brewfile` hash changes).
+- **Remove an app or font:** delete the line from `modules/homebrew.nix`, run `hms`, then run `brew-sync --cleanup`.
+- **Upgrade existing Homebrew apps/fonts:** run `brew-sync` (runs `brew bundle` without `--no-upgrade`).
+- Ad-hoc installs (`brew install --cask ...`) are left untouched by `hms` until either added to `modules/homebrew.nix` or pruned with `brew-sync --cleanup`.
 - Apple fonts (`SF Pro`, `SF Mono`, `New York`), `Charter`, and `Myna` stay in the `Brewfile`.
 - `setup/macos.sh` is kept as a manual reference for `defaults` tweaks.
