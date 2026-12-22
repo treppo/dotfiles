@@ -7,7 +7,27 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "format_on_save": "on",
+  "formatter": "language_server",
+  "autosave": "on_focus_change",
+  "buffer_font_size": 13.0,
+  "buffer_font_weight": 350.0,
+  "buffer_line_height": {
+    "custom": 1.8
+  },
+  "buffer_font_family": "JetBrains Mono",
+  "icon_theme": "Zed (Default)",
   "agent_servers": {
+    "antigravity-acp": {
+      "favorite_config_option_values": {
+        "model": ["gemini-pro-orchestrator-neon"]
+      },
+      "default_config_options": {
+        "mode": "auto",
+        "model": "gemini-pro-orchestrator-neon"
+      },
+      "type": "registry"
+    },
     "pi-acp": {
       "type": "registry"
     }
@@ -36,13 +56,11 @@
   "base_keymap": "JetBrains",
   "show_edit_predictions": false,
   "edit_predictions": {
-    "mode": "subtle",
+    "mode": "subtle"
   },
-  "ui_font_size": 16,
-  "buffer_font_size": 15,
   "theme": {
     "mode": "system",
-    "light": "Alabaster",
-    "dark": "One Dark",
-  },
+    "light": "Alabaster Light",
+    "dark": "One Dark"
+  }
 }
