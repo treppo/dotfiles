@@ -22,6 +22,7 @@
     jq
     micro
     nms
+    nodejs
     ripgrep
     shellcheck
     siege
