@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# allowed_signers sha256: {{ include "dot_config/git/allowed_signers" | sha256sum }}
+set -euo pipefail
+
+KEY="$HOME/.ssh/id_ecdsa"
+PUB="${KEY}.pub"
+
+mkdir -p "$HOME/.ssh"
+chmod 700 "$HOME/.ssh"
+
+if [ ! -f "$KEY" ]; then
+  echo "Generating ECDSA SSH key for Git signing at $KEY..."
+  ssh-keygen -t ecdsa -b 384 -C "christian@treppo.org" -f "$KEY"
+  echo "Tip: add $PUB to GitHub as a Signing Key (and Auth Key if needed)."
+fi
+
+mkdir -p "$HOME/.config/git"
+{
+  cat "$HOME/.config/git/allowed_signers"
+  if [ -f "$PUB" ]; then
+    printf 'christian@treppo.org namespaces="git" %s\n' "$(awk '{print $1 " " $2}' "$PUB")"
+  fi
+} > "$HOME/.config/git/allowed_signers.local"

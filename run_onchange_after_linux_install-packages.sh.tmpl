@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Non-mise CLI tools & native daemon-backed packages
+sudo dnf install -y --skip-unavailable \
+  asciiquarium \
+  btop \
+  curl \
+  fish \
+  fortune-mod \
+  fontconfig \
+  git \
+  mozilla-fira-mono-fonts \
+  mozilla-fira-sans-fonts \
+  podman \
+  siege \
+  tailscale \
+  tree \
+  wget
+
+# GUI apps via Flathub (user scope)
+flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak install --user -y --noninteractive flathub \
+  org.mozilla.firefox \
+  md.obsidian.Obsidian \
+  io.podman_desktop.PodmanDesktop \
+  com.stremio.Stremio \
+  net.waterfox.waterfox
+
+# Refresh font cache for fonts downloaded via .chezmoiexternal.toml
+if command -v fc-cache >/dev/null 2>&1; then
+  fc-cache -f
+fi

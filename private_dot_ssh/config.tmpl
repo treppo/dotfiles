@@ -1,0 +1,5 @@
+Include ~/.ssh/config.local
+{{ if eq .chezmoi.os "darwin" }}
+Host *
+  IdentityAgent /Users/treppo/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh
+{{ end }}

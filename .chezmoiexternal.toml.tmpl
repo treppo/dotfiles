@@ -1,0 +1,59 @@
+[".config/fish/plugins/fzf.fish"]
+type = "archive"
+url = "https://github.com/PatrickF1/fzf.fish/archive/refs/heads/main.tar.gz"
+stripComponents = 1
+refreshPeriod = "168h"
+
+[".config/fish/plugins/z"]
+type = "archive"
+url = "https://github.com/jethrokuan/z/archive/refs/heads/master.tar.gz"
+stripComponents = 1
+refreshPeriod = "168h"
+{{ if eq .chezmoi.os "linux" }}
+
+[".local/share/fonts/JetBrainsMono"]
+type = "archive"
+url = "https://github.com/JetBrains/JetBrainsMono/releases/download/v2.304/JetBrainsMono-2.304.zip"
+exact = true
+stripComponents = 1
+refreshPeriod = "720h"
+include = ["fonts/ttf/*.ttf"]
+
+[".local/share/fonts/FiraCode"]
+type = "archive"
+url = "https://github.com/tonsky/FiraCode/releases/download/6.2/Fira_Code_v6.2.zip"
+exact = true
+stripComponents = 1
+refreshPeriod = "720h"
+include = ["ttf/*.ttf"]
+
+[".local/share/fonts/Inter"]
+type = "archive"
+url = "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip"
+exact = true
+refreshPeriod = "720h"
+include = ["extras/ttf/*.ttf"]
+
+[".local/share/fonts/Monaspace"]
+type = "archive"
+url = "https://github.com/githubnext/monaspace/releases/download/v1.400/monaspace-static-v1.400.zip"
+exact = true
+stripComponents = 1
+refreshPeriod = "720h"
+include = ["Static Fonts/OTF/*.otf"]
+
+[".local/share/fonts/NerdFontsSymbolsOnly"]
+type = "archive"
+url = "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/NerdFontsSymbolsOnly.tar.xz"
+exact = true
+refreshPeriod = "720h"
+include = ["*.ttf"]
+
+[".local/share/fonts/CooperHewitt"]
+type = "archive"
+url = "https://www.cooperhewitt.org/wp-content/uploads/fonts/CooperHewitt-OTF-public.zip"
+exact = true
+stripComponents = 1
+refreshPeriod = "720h"
+include = ["*.otf"]
+{{ end }}

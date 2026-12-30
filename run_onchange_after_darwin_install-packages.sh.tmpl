@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Brewfile sha256: {{ include "dot_config/homebrew/Brewfile" | sha256sum }}
+set -euo pipefail
+
+if [ -x /opt/homebrew/bin/brew ]; then
+  /opt/homebrew/bin/brew bundle --file="$HOME/.config/homebrew/Brewfile" --no-upgrade
+fi

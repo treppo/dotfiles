@@ -1,0 +1,11 @@
+README.md
+setup/**
+.DS_Store
+{{ if ne .chezmoi.os "darwin" }}
+*darwin*
+.config/homebrew/**
+.config/fish/functions/brew-sync.fish
+{{ end }}
+{{ if ne .chezmoi.os "linux" }}
+*linux*
+{{ end }}
