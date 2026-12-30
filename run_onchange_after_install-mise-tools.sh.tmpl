@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# mise config sha256: {{ include "dot_config/mise/config.toml.tmpl" | sha256sum }}
+# mise config sha256: {{ include "dot_config/mise/config.toml" | sha256sum }}
 set -euo pipefail
 
 if [ -x /opt/homebrew/bin/mise ]; then
